@@ -4,1207 +4,955 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gyan Sagar Public School | Gulganj, Chhatarpur (M.P.)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #0b2545;      /* Deep Navy Blue */
-            --primary-light: #133c6e;
-            --secondary-color: #d4a373;    /* Royal Gold */
-            --accent-red: #c1121f;         /* Highlight Red */
-            --light-bg: #f8f9fa;
-            --text-dark: #222222;
-            --text-muted: #555555;
+            --primary: #0a2540;
+            --secondary: #d97706;
+            --light: #f8fafc;
             --white: #ffffff;
-            --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+            --text: #334155;
         }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Poppins', sans-serif;
             scroll-behavior: smooth;
-            -webkit-tap-highlight-color: transparent;
         }
-
         body {
-            color: var(--text-dark);
-            line-height: 1.6;
-            background-color: var(--white);
+            background-color: var(--light);
+            color: var(--text);
             overflow-x: hidden;
         }
 
-        /* --- NOTICE BOARD POPUP MODAL --- */
-        .notice-overlay {
+        /* 1. Splash Screen (Bottom to Up Transition) */
+        #splash-screen {
             position: fixed;
-            inset: 0;
-            background: rgba(6, 21, 41, 0.78);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 20px;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.4s var(--ease-smooth), visibility 0.4s var(--ease-smooth);
-        }
-
-        .notice-overlay.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .notice-board {
-            background: var(--white);
-            max-width: 500px;
+            top: 0;
+            left: 0;
             width: 100%;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
-            border: 3px solid var(--secondary-color);
-            transform: scale(0.85) translateY(20px);
-            transition: transform 0.45s var(--ease-smooth);
-        }
-
-        .notice-overlay.show .notice-board {
-            transform: scale(1) translateY(0);
-        }
-
-        .notice-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-            color: var(--white);
-            padding: 16px 22px;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a2540 0%, #1e3a8a 100%);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 3px solid var(--secondary-color);
-        }
-
-        .notice-header h3 {
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--secondary-color);
-            letter-spacing: 0.5px;
-        }
-
-        .close-notice {
-            background: rgba(255, 255, 255, 0.15);
-            border: none;
-            color: var(--white);
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
-            transition: all 0.3s var(--ease-smooth);
-        }
-
-        .close-notice:hover, .close-notice:active {
-            background: var(--accent-red);
-            transform: rotate(90deg) scale(1.1);
-        }
-
-        .notice-body {
-            padding: 24px 22px;
-            background: #fffdf9;
-        }
-
-        .notice-tag {
-            display: inline-block;
-            background: var(--accent-red);
-            color: var(--white);
-            font-size: 12px;
-            font-weight: bold;
-            padding: 4px 12px;
-            border-radius: 20px;
-            margin-bottom: 12px;
-            animation: pulse 2s infinite;
-        }
-
-        .notice-body h4 {
-            color: var(--primary-color);
-            font-size: 20px;
-            margin-bottom: 10px;
-        }
-
-        .notice-list {
-            list-style: none;
-            margin: 14px 0 20px;
-        }
-
-        .notice-list li {
-            padding: 8px 0;
-            border-bottom: 1px dashed #ddd;
-            font-size: 14.5px;
-            color: var(--text-dark);
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .notice-list li i {
-            color: var(--primary-color);
-            margin-top: 4px;
-        }
-
-        .notice-actions {
-            display: flex;
-            gap: 12px;
-        }
-
-        .btn-notice-apply {
-            flex: 1;
-            background: var(--primary-color);
-            color: var(--white);
+            align-items: center;
+            z-index: 9999;
+            color: white;
             text-align: center;
-            padding: 11px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s var(--ease-smooth);
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        #splash-screen.slide-up {
+            transform: translateY(-100%);
+        }
+        .splash-logo {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 10px;
+            animation: pulseLogo 1.5s infinite alternate;
+        }
+        .splash-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+        @keyframes pulseLogo {
+            from { transform: scale(0.95); }
+            to { transform: scale(1.05); }
         }
 
-        .btn-notice-apply:hover, .btn-notice-apply:active {
-            background: var(--accent-red);
-            transform: translateY(-2px);
-        }
-
-        .btn-notice-close {
-            background: #e9ecef;
-            color: var(--text-dark);
-            border: none;
-            padding: 11px 18px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s var(--ease-smooth);
-        }
-
-        .btn-notice-close:hover, .btn-notice-close:active {
-            background: #dee2e6;
-        }
-
-        /* --- TOP BAR --- */
+        /* Top Bar */
         .top-bar {
-            background-color: var(--primary-color);
+            background: var(--primary);
             color: var(--white);
             padding: 8px 5%;
+            font-size: 13px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
             flex-wrap: wrap;
         }
 
-        .top-bar a {
-            color: var(--white);
-            text-decoration: none;
-            margin-right: 15px;
-            transition: color 0.3s ease;
-        }
-
-        .top-bar a:hover {
-            color: var(--secondary-color);
-        }
-
-        .top-bar i {
-            color: var(--secondary-color);
-            margin-right: 5px;
-        }
-
-        /* --- HEADER & NAVBAR --- */
+        /* Navbar & Dropdowns */
         header {
-            background: rgba(255, 255, 255, 0.97);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 12px 5%;
+        }
+        .navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.35s var(--ease-smooth);
+            padding: 15px 5%;
+            max-width: 1300px;
+            margin: auto;
         }
-
-        .logo-area {
+        .logo {
             display: flex;
             align-items: center;
             gap: 12px;
-            transition: transform 0.3s var(--ease-smooth);
+            text-decoration: none;
+            color: var(--primary);
         }
-
-        .logo-area:hover {
-            transform: scale(1.02);
+        .logo-icon {
+            background: var(--primary);
+            color: var(--secondary);
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
         }
-
-        .school-logo {
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--secondary-color);
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-            transition: transform 0.4s var(--ease-smooth);
-        }
-
-        .school-logo:hover {
-            transform: rotate(6deg) scale(1.06);
-        }
-
-        .school-title h1 {
+        .logo h1 {
             font-size: 20px;
-            color: var(--primary-color);
             line-height: 1.2;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
-
-        .school-title p {
+        .logo span {
             font-size: 12px;
-            color: var(--text-muted);
-            font-weight: 600;
+            color: #64748b;
+            display: block;
+            font-weight: 400;
         }
-
-        nav ul {
+        .nav-links {
             list-style: none;
             display: flex;
-            gap: 22px;
+            gap: 25px;
             align-items: center;
         }
-
-        nav ul li a {
-            text-decoration: none;
-            color: var(--primary-color);
-            font-weight: 600;
-            font-size: 15px;
+        .nav-links li {
             position: relative;
-            padding: 5px 0;
-            transition: color 0.3s var(--ease-smooth);
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-links a:hover {
+            color: var(--secondary);
         }
 
-        nav ul li a:not(.btn-admission)::after {
-            content: "";
+        /* Dropdown Menu */
+        .dropdown-menu {
             position: absolute;
+            top: 100%;
             left: 0;
-            bottom: 0;
-            width: 0;
-            height: 2.5px;
-            background: var(--secondary-color);
-            transition: width 0.35s var(--ease-smooth);
+            background: var(--white);
+            min-width: 220px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            padding: 10px 0;
+            display: none;
+            flex-direction: column;
+            border-top: 3px solid var(--secondary);
+            z-index: 1001;
         }
-
-        nav ul li a:not(.btn-admission):hover::after,
-        nav ul li a:not(.btn-admission):active::after {
-            width: 100%;
+        .nav-links li:hover .dropdown-menu {
+            display: flex;
         }
-
-        nav ul li a:hover {
-            color: var(--accent-red);
+        .dropdown-menu a {
+            padding: 10px 18px;
+            font-size: 14px;
+            color: var(--text);
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+        .dropdown-menu a:hover {
+            background: #f8fafc;
+            color: var(--primary);
+            padding-left: 22px;
         }
 
         .btn-admission {
-            background: var(--accent-red);
+            background: var(--secondary);
             color: var(--white) !important;
             padding: 10px 20px;
             border-radius: 6px;
-            font-weight: bold;
-            animation: pulse 2s infinite;
-            transition: transform 0.25s var(--ease-smooth), background 0.3s ease;
+            font-weight: 600 !important;
         }
-
-        .btn-admission:hover, .btn-admission:active {
-            background: var(--primary-color);
-            transform: translateY(-2px) scale(1.03);
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(193, 18, 31, 0.55); }
-            70% { box-shadow: 0 0 0 10px rgba(193, 18, 31, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(193, 18, 31, 0); }
-        }
-
         .menu-toggle {
             display: none;
             font-size: 24px;
             cursor: pointer;
-            color: var(--primary-color);
-            padding: 6px 10px;
-            border-radius: 6px;
-            transition: background 0.25s ease, transform 0.25s ease;
+            color: var(--primary);
         }
 
-        .menu-toggle:active {
-            background: #eef2f6;
-            transform: scale(0.92);
-        }
-
-        /* --- NEWS TICKER --- */
-        .ticker-wrap {
-            background: #eef2f6;
-            border-bottom: 1px solid #ddd;
-            padding: 8px 5%;
-            display: flex;
-            align-items: center;
-            font-size: 14px;
-        }
-
-        .ticker-badge {
-            background: var(--primary-color);
-            color: var(--white);
-            padding: 4px 12px;
-            font-weight: bold;
-            border-radius: 4px;
-            margin-right: 15px;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: background 0.3s ease, transform 0.2s ease;
-        }
-
-        .ticker-badge:hover, .ticker-badge:active {
-            background: var(--accent-red);
-            transform: scale(1.04);
-        }
-
-        /* --- HERO BANNER --- */
+        /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(11, 37, 69, 0.65), rgba(11, 37, 69, 0.65)), 
-                        url('banner.jpeg') center/cover no-repeat;
-            height: 82vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
+            background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1350&q=80') center/cover;
             color: var(--white);
-            padding: 0 20px;
+            padding: 90px 5%;
+            text-align: center;
         }
-
-        .hero-content {
-            max-width: 820px;
-            animation: heroFadeUp 0.9s var(--ease-smooth) forwards;
+        .hero h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
         }
-
-        @keyframes heroFadeUp {
-            from { opacity: 0; transform: translateY(28px); }
-            to { opacity: 1; transform: translateY(0); }
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 25px;
+            font-size: 16px;
+            color: #e2e8f0;
         }
-
-        .hero-content span {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 13px;
-            text-transform: uppercase;
+        .hero-btns a {
             display: inline-block;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-
-        .hero-content h2 {
-            font-size: 42px;
-            margin: 16px 0;
-            line-height: 1.2;
-            text-shadow: 1px 2px 6px rgba(0,0,0,0.45);
-        }
-
-        .hero-content p {
-            font-size: 18px;
-            margin-bottom: 28px;
-            color: #f0f0f0;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary, .btn-outline {
-            padding: 13px 30px;
-            text-decoration: none;
-            font-weight: bold;
+            padding: 12px 28px;
+            margin: 5px;
             border-radius: 6px;
-            transition: all 0.35s var(--ease-smooth);
+            text-decoration: none;
+            font-weight: 600;
         }
-
         .btn-primary {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            background: var(--secondary);
+            color: var(--white);
         }
-
-        .btn-primary:hover, .btn-primary:active {
-            background: var(--white);
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-        }
-
         .btn-outline {
             border: 2px solid var(--white);
             color: var(--white);
         }
 
-        .btn-outline:hover, .btn-outline:active {
-            background: var(--white);
-            color: var(--primary-color);
-            transform: translateY(-4px) scale(1.03);
-        }
-
-        /* --- QUICK HIGHLIGHTS / STATS --- */
-        .stats-bar {
-            background: var(--primary-color);
-            color: var(--white);
-            padding: 35px 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            text-align: center;
-        }
-
-        .stat-box {
-            padding: 15px;
-            border-radius: 8px;
-            transition: transform 0.35s var(--ease-smooth), background 0.35s ease;
-        }
-
-        .stat-box:hover, .stat-box:active {
-            transform: translateY(-6px) scale(1.03);
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .stat-box h3 {
-            font-size: 36px;
-            color: var(--secondary-color);
-            transition: transform 0.3s ease;
-        }
-
-        .stat-box p {
-            font-size: 15px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* --- SECTIONS COMMON & SCROLL REVEAL --- */
+        /* Section Common */
         section {
             padding: 70px 5%;
+            max-width: 1300px;
+            margin: auto;
         }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-header {
+        .section-title {
             text-align: center;
             margin-bottom: 45px;
         }
-
-        .section-header h2 {
-            font-size: 32px;
-            color: var(--primary-color);
-            margin-bottom: 10px;
+        .section-title h2 {
+            font-size: 30px;
+            color: var(--primary);
         }
-
-        .section-header .line {
-            width: 70px;
+        .section-title .line {
+            width: 60px;
             height: 4px;
-            background: var(--secondary-color);
-            margin: 0 auto;
+            background: var(--secondary);
+            margin: 10px auto;
             border-radius: 2px;
-            transition: width 0.4s var(--ease-smooth);
         }
 
-        section:hover .section-header .line {
-            width: 110px;
-        }
-
-        /* --- ABOUT & DIRECTOR MESSAGE --- */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-img {
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.14);
-        }
-
-        .about-img img {
-            width: 100%;
-            display: block;
-            transition: transform 0.6s var(--ease-smooth);
-        }
-
-        .about-img:hover img, .about-img:active img {
-            transform: scale(1.05);
-        }
-
-        .about-text h3 {
-            color: var(--primary-color);
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .about-text p {
-            color: var(--text-muted);
-            margin-bottom: 15px;
-        }
-
-        .director-box {
-            background: var(--light-bg);
-            padding: 20px;
-            border-left: 4px solid var(--primary-color);
-            margin-top: 20px;
-            border-radius: 6px;
-            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-
-        .director-box:hover, .director-box:active {
-            transform: translateX(6px);
-            border-left-color: var(--secondary-color);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        /* --- ACADEMICS & FACILITIES CARDS --- */
-        .bg-light {
-            background: var(--light-bg);
-        }
-
+        /* 4 Interactive Cards (Updated per requirements) */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 25px;
         }
-
         .card {
             background: var(--white);
-            padding: 32px 25px;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            padding: 30px 22px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
             text-align: center;
-            border-top: 4px solid var(--primary-color);
+            border-top: 4px solid var(--primary);
+            transition: 0.3s;
             cursor: pointer;
-            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.3s ease;
-        }
-
-        .card:hover, .card:active {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 18px 35px rgba(11, 37, 69, 0.14);
-            border-top-color: var(--secondary-color);
-        }
-
-        .card i {
-            font-size: 40px;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-            display: inline-block;
-            transition: transform 0.4s var(--ease-smooth), color 0.3s ease;
-        }
-
-        .card:hover i, .card:active i {
-            transform: scale(1.18) rotate(-5deg);
-            color: var(--accent-red);
-        }
-
-        .card h3 {
-            margin-bottom: 10px;
-            color: var(--primary-color);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 14px;
-        }
-
-        /* --- CAMPUS GALLERY --- */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 18px;
-        }
-
-        .gallery-item {
-            overflow: hidden;
-            border-radius: 10px;
-            height: 220px;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
             position: relative;
         }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.55s var(--ease-smooth), filter 0.4s ease;
+        .card:hover {
+            transform: translateY(-6px);
+            border-top-color: var(--secondary);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
         }
-
-        .gallery-item:hover img, .gallery-item:active img {
-            transform: scale(1.1);
-            filter: brightness(1.06);
-        }
-
-        /* --- ADMISSION & CONTACT SECTION --- */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .contact-info-box {
-            background: var(--primary-color);
-            color: var(--white);
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 12px 28px rgba(11, 37, 69, 0.18);
-        }
-
-        .contact-info-box h3 {
-            color: var(--secondary-color);
-            margin-bottom: 20px;
-            font-size: 24px;
-        }
-
-        .info-item {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 20px;
-            align-items: flex-start;
-            padding: 8px;
-            border-radius: 8px;
-            transition: background 0.3s ease, transform 0.3s var(--ease-smooth);
-        }
-
-        .info-item:hover, .info-item:active {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateX(6px);
-        }
-
-        .info-item i {
-            color: var(--secondary-color);
-            font-size: 20px;
-            margin-top: 4px;
-        }
-
-        .enquiry-form {
-            background: var(--light-bg);
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 8px 22px rgba(0,0,0,0.06);
-        }
-
-        .enquiry-form h3 {
-            color: var(--primary-color);
-            margin-bottom: 20px;
-        }
-
-        .form-group {
+        .card i {
+            font-size: 38px;
+            color: var(--primary);
             margin-bottom: 15px;
         }
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .card p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+        .card-badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
 
+        /* About & Director */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .director-box {
+            background: #f1f5f9;
+            padding: 25px;
+            border-left: 5px solid var(--secondary);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Admission Form */
+        .admission-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            max-width: 750px;
+            margin: auto;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--primary);
+        }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 12px 14px;
-            border: 1.5px solid #d0d7de;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
-            font-size: 14px;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+            font-size: 15px;
         }
-
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.12);
-            transform: translateY(-1px);
-        }
-
         .btn-submit {
-            background: var(--primary-color);
-            color: var(--white);
-            border: none;
-            padding: 14px 25px;
             width: 100%;
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 14px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.35s var(--ease-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-submit:hover {
+            background: #15803d;
         }
 
-        .btn-submit:hover, .btn-submit:active {
-            background: #128C7E;
-            transform: translateY(-3px) scale(1.01);
-            box-shadow: 0 10px 22px rgba(18, 140, 126, 0.3);
+        /* Modals (Popups) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: popIn 0.3s ease;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #64748b;
+        }
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .fee-table th, .fee-table td {
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .fee-table th {
+            background: var(--primary);
+            color: white;
         }
 
-        /* --- FOOTER --- */
+        /* Footer */
         footer {
-            background: #061529;
-            color: #cccccc;
+            background: var(--primary);
+            color: var(--white);
             padding: 50px 5% 20px;
+            margin-top: 50px;
         }
-
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
-            margin-bottom: 30px;
+            max-width: 1300px;
+            margin: auto;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
         }
-
-        .footer-col h4 {
-            color: var(--white);
+        .footer-grid h3 {
+            color: var(--secondary);
             margin-bottom: 15px;
-            border-bottom: 2px solid var(--secondary-color);
-            display: inline-block;
-            padding-bottom: 5px;
         }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 8px;
-        }
-
-        .footer-col ul li a {
-            color: #cccccc;
-            text-decoration: none;
+        .footer-grid p, .footer-grid a {
+            color: #cbd5e1;
             font-size: 14px;
-            display: inline-block;
-            transition: color 0.3s ease, transform 0.3s var(--ease-smooth);
+            text-decoration: none;
+            line-height: 1.8;
+            display: block;
         }
-
-        .footer-col ul li a:hover, .footer-col ul li a:active {
-            color: var(--secondary-color);
-            transform: translateX(5px);
-        }
-
-        .footer-bottom {
+        .copyright {
             text-align: center;
             padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
             font-size: 13px;
+            color: #94a3b8;
         }
 
-        /* --- RESPONSIVE MOBILE VIEW --- */
-        @media (max-width: 768px) {
-            nav ul {
-                display: flex;
+        @media (max-width: 850px) {
+            .nav-links {
+                display: none;
                 flex-direction: column;
                 position: absolute;
                 top: 75px;
                 left: 0;
                 width: 100%;
                 background: var(--white);
-                padding: 0 20px;
-                max-height: 0;
-                overflow: hidden;
-                opacity: 0;
-                box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-                transition: max-height 0.4s var(--ease-smooth), opacity 0.35s ease, padding 0.35s ease;
-            }
-            nav ul.active {
-                max-height: 400px;
-                opacity: 1;
                 padding: 20px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                align-items: flex-start;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border-top: none;
+                padding-left: 15px;
+                display: flex;
             }
             .menu-toggle {
                 display: block;
             }
-            .hero-content h2 {
-                font-size: 28px;
-            }
-            .about-grid, .contact-grid {
-                grid-template-columns: 1fr;
-            }
+            .hero h2 { font-size: 28px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- POPUP NOTICE BOARD (Page khulte hi dikhega) -->
-    <div class="notice-overlay" id="noticePopup" onclick="closeNoticeOutside(event)">
-        <div class="notice-board">
-            <div class="notice-header">
-                <h3><i class="fas fa-bullhorn"></i> NOTICE BOARD</h3>
-                <button class="close-notice" onclick="closeNotice()" title="Close Notice">&times;</button>
-            </div>
-            <div class="notice-body">
-                <span class="notice-tag">IMPORTANT ANNOUNCEMENT</span>
-                <h4>Admissions Open (Session 2026-27)</h4>
-                <p style="font-size: 14px; color: #555;">Welcome to <strong>Gyan Sagar Public School, Gulganj</strong>. Registrations are now open for Nursery to Class 12th.</p>
-                <ul class="notice-list">
-                    <li><i class="fas fa-check-circle"></i> <span>Limited seats available for the new academic session.</span></li>
-                    <li><i class="fas fa-check-circle"></i> <span>Safe school bus facility available for Gulganj & nearby Bijawar villages.</span></li>
-                    <li><i class="fas fa-phone-alt"></i> <span><strong>Helpline:</strong> +91 9179510666</span></li>
-                </ul>
-                <div class="notice-actions">
-                    <a href="#admission" class="btn-notice-apply" onclick="closeNotice()">Apply for Admission</a>
-                    <button class="btn-notice-close" onclick="closeNotice()">Close</button>
-                </div>
-            </div>
+    <!-- 1. Splash Screen (Logo first, then bottom-to-up transition) -->
+    <div id="splash-screen">
+        <div class="splash-logo">
+            <!-- Apne school ke logo ka link ya file name niche src="" me dalein -->
+            <img src="https://cdn-icons-png.flaticon.com/512/8074/8074788.png" alt="GSPS Logo">
         </div>
+        <h1 style="font-size: 26px; letter-spacing: 1px;">GYAN SAGAR PUBLIC SCHOOL</h1>
+        <p style="color: #cbd5e1; margin-top: 5px;">Gulganj, Chhatarpur (M.P.) • Est. 2008</p>
     </div>
 
-    <!-- TOP CONTACT BAR -->
+    <!-- Top Info Bar -->
     <div class="top-bar">
-        <div>
-            <a href="tel:+919179510666"><i class="fas fa-phone-alt"></i> +91 9179510666</a>
-            <a href="mailto:info@gsps.in"><i class="fas fa-envelope"></i> info@gsps.in</a>
-        </div>
-        <div>
-            <span><i class="fas fa-award"></i> Est. 2008 | Gulganj, Tehsil Bijawar, Dist. Chhatarpur (M.P.)</span>
-        </div>
+        <div><i class="fas fa-map-marker-alt"></i> Post Gulganj, Tehsil Bijawar, Dist. Chhatarpur (M.P.) - 471301</div>
+        <div><i class="fas fa-phone-alt"></i> +91 999999999 | Est. 2008</div>
     </div>
 
-    <!-- HEADER & NAVIGATION -->
+    <!-- Header & Navigation -->
     <header>
-        <div class="logo-area">
-            <img src="logo.png.png" alt="GSPS Logo" class="school-logo">
-            <div class="school-title">
-                <h1>Gyan Sagar Public School</h1>
-                <p>Post Gulganj, Tehsil Bijawar, Chhatarpur (M.P.)</p>
-            </div>
-        </div>
-        <div class="menu-toggle" onclick="toggleMenu()">
-            <i class="fas fa-bars"></i>
-        </div>
-        <nav>
-            <ul id="nav-list">
-                <li><a href="#home" onclick="closeMenu()">Home</a></li>
-                <li><a href="#about" onclick="closeMenu()">About Us</a></li>
-                <li><a href="#academics" onclick="closeMenu()">Academics</a></li>
-                <li><a href="#facilities" onclick="closeMenu()">Facilities</a></li>
-                <li><a href="#gallery" onclick="closeMenu()">Gallery</a></li>
-                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
-                <li><a href="#admission" class="btn-admission" onclick="closeMenu()">Admissions Open</a></li>
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <div class="logo-icon">GS</div>
+                <div>
+                    <h1>Gyan Sagar Public School</h1>
+                    <span>Gulganj, Chhatarpur (M.P.)</span>
+                </div>
+            </a>
+            <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                
+                <!-- 7. Academics Dropdown -->
+                <li>
+                    <a href="#quick-services">Academics <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
+                    <div class="dropdown-menu">
+                        <a onclick="openModal('bookModal')"><i class="fas fa-book"></i> Book List</a>
+                        <a onclick="openModal('uniformModal')"><i class="fas fa-tshirt"></i> Uniform Information</a>
+                        <a onclick="openModal('resultModal')"><i class="fas fa-graduation-cap"></i> Results</a>
+                        <a onclick="openModal('calendarModal')"><i class="fas fa-calendar-alt"></i> Academic Calendar</a>
+                        <a onclick="openModal('tcModal')"><i class="fas fa-file-alt"></i> TC / Transfer Certificate</a>
+                    </div>
+                </li>
+
+                <!-- 2. Contact Dropdown -->
+                <li>
+                    <a>Contact <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="tel:+91999999999"><i class="fas fa-phone"></i> Call Us (+91 999999999)</a>
+                        <a href="mailto:gspsgulganj@gmail.com"><i class="fas fa-envelope"></i> Email Us</a>
+                    </div>
+                </li>
+
+                <li><a href="#admission" class="btn-admission">Admission Enquiry</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- LATEST NEWS TICKER (Click karne par Notice Board wapas khulega) -->
-    <div class="ticker-wrap">
-        <span class="ticker-badge" onclick="openNotice()" title="Click to view Notice Board">LATEST UPDATES</span>
-        <marquee behavior="scroll" direction="left">
-            Admissions Open for Academic Session 2026-27 at Gyan Sagar Public School, Gulganj | Serving Quality Education Since 2008 | Contact School Office: 9179510666 for Admission & Bus Route Details.
-        </marquee>
-    </div>
-
-    <!-- HERO SECTION -->
+    <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="hero-content">
-            <span>Established 2008 • Excellence in Education</span>
-            <h2>Welcome to Gyan Sagar Public School</h2>
-            <p>Nurturing young minds in Gulganj & Bijawar region with strong academic foundations, discipline, and moral values since 2008.</p>
-            <div class="hero-btns">
-                <a href="#admission" class="btn-primary">Apply for Admission</a>
-                <a href="#about" class="btn-outline">Know More About Us</a>
-            </div>
+        <h2>Nurturing Excellence & Values Since 2008</h2>
+        <p>Welcome to Gyan Sagar Public School, Gulganj. Dedicated to quality education, discipline, and holistic development for students from Nursery to Class 10th.</p>
+        <div class="hero-btns">
+            <a href="#admission" class="btn-primary">Apply for Admission</a>
+            <a href="#quick-services" class="btn-outline">Explore Portal</a>
         </div>
     </section>
 
-    <!-- STATS COUNTER -->
-    <div class="stats-bar">
-        <div class="stat-box">
-            <h3>2008</h3>
-            <p>Established Year</p>
-        </div>
-        <div class="stat-box">
-            <h3>18+</h3>
-            <p>Years of Trust</p>
-        </div>
-        <div class="stat-box">
-            <h3>100%</h3>
-            <p>Dedicated Faculty</p>
-        </div>
-        <div class="stat-box">
-            <h3>471301</h3>
-            <p>Gulganj, Bijawar</p>
-        </div>
-    </div>
-
-    <!-- ABOUT US & DIRECTOR'S DESK -->
-    <section id="about" class="reveal">
-        <div class="section-header">
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title">
             <h2>About Our Institution</h2>
             <div class="line"></div>
         </div>
         <div class="about-grid">
-            <div class="about-img">
-                <img src="banner.jpeg" alt="Gyan Sagar Public School Campus">
-            </div>
-            <div class="about-text">
-                <h3>Building a Brighter Future Since 2008</h3>
-                <p><strong>Gyan Sagar Public School</strong>, located at Post Gulganj, Tehsil Bijawar, District Chhatarpur (Madhya Pradesh), was established in <strong>2008</strong> with a mission to deliver quality, affordable, and value-based education to students in the region.</p>
-                <p>We focus on overall student development—combining modern classroom teaching, regular assessments, cultural activities, and sports in a safe and disciplined campus environment.</p>
-                
+            <div>
+                <h3 style="color: var(--primary); font-size: 24px; margin-bottom: 15px;">Building Strong Foundations for Bright Futures</h3>
+                <p style="margin-bottom: 15px;">Established in <strong>2008</strong>, Gyan Sagar Public School in Gulganj (Block & Tehsil Bijawar, District Chhatarpur) has been a trusted center of learning in the region. We combine modern teaching methodologies with strong moral and cultural values.</p>
+                <p>Our experienced faculty focuses on individual attention, conceptual clarity, and overall personality growth of every child up to Class 10th.</p>
                 <div class="director-box">
-                    <h4><i class="fas fa-quote-left"></i> From the Director's Desk</h4>
-                    <p style="font-size: 14px; margin-top: 8px;">"Our goal at Gyan Sagar Public School is to empower every child with knowledge, confidence, and good character so they excel in every walk of life." <br><strong>— Mr. Ramesh Jain (Director)</strong></p>
+                    <h4 style="color: var(--primary);"><i class="fas fa-user-tie"></i> Director's Message</h4>
+                    <p style="font-size: 14px; margin-top: 8px;">"Our mission is to provide affordable, high-quality, and value-based education to every child in Gulganj and surrounding villages so they can compete confidently anywhere."</p>
+                    <p style="font-weight: 600; color: var(--secondary); margin-top: 8px;">— Ramesh Jain (Director)</p>
                 </div>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Students Learning" style="width: 100%; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
             </div>
         </div>
     </section>
 
-    <!-- ACADEMICS -->
-    <section id="academics" class="bg-light reveal">
-        <div class="section-header">
-            <h2>Academic Programs</h2>
+    <!-- 4 Updated Cards Section (Complaint Box, Fee Structure, Result, Events & Activities) -->
+    <section id="quick-services">
+        <div class="section-title">
+            <h2>Student & Parent Corner</h2>
             <div class="line"></div>
         </div>
         <div class="cards-grid">
-            <div class="card">
-                <i class="fas fa-child"></i>
-                <h3>Pre-Primary Wing</h3>
-                <p>Activity-based joyful learning for Nursery, LKG & UKG focusing on basic literacy, manners, and creativity.</p>
+            
+            <!-- 3. Complaint Box (Replaced Pre-Primary Wing) -->
+            <div class="card" onclick="openModal('complaintModal')">
+                <i class="fas fa-comment-dots" style="color: #dc2626;"></i>
+                <h3>Complaint Box</h3>
+                <p>Have any issue, suggestion, or feedback? Select complaint type, attach a photo, and submit directly to school management.</p>
+                <span class="card-badge" style="background: #fee2e2; color: #dc2626;">Touch to File Complaint →</span>
             </div>
-            <div class="card">
-                <i class="fas fa-book-open"></i>
-                <h3>Primary School</h3>
-                <p>Strong conceptual foundation in English, Hindi, Mathematics, Environmental Studies, and General Knowledge.</p>
+
+            <!-- 4. Fee Structure (Replaced Primary School) -->
+            <div class="card" onclick="openModal('feeModal')">
+                <i class="fas fa-rupee-sign" style="color: #16a34a;"></i>
+                <h3>Fee Structure</h3>
+                <p>View transparent annual and monthly tuition fee details for Nursery to Class 10th along with admission guidelines.</p>
+                <span class="card-badge" style="background: #dcfce7; color: #16a34a;">View Fee Chart →</span>
             </div>
-            <div class="card">
-                <i class="fas fa-user-graduate"></i>
-                <h3>Middle & High School</h3>
-                <p>Comprehensive syllabus coverage with special focus on Science, Mathematics, Computer basics, and exam preparation.</p>
+
+            <!-- 8. Results (Replaced Middle & High School) -->
+            <div class="card" onclick="openModal('resultModal')">
+                <i class="fas fa-graduation-cap" style="color: #2563eb;"></i>
+                <h3>Results</h3>
+                <p>Check annual and half-yearly examination results online using student roll number and class.</p>
+                <span class="card-badge" style="background: #dbeafe; color: #2563eb;">Check Result →</span>
             </div>
-            <div class="card">
-                <i class="fas fa-award"></i>
-                <h3>Co-Curricular Activities</h3>
-                <p>Regular debates, quiz competitions, cultural programs, and moral education for holistic personality growth.</p>
+
+            <!-- 1. Events and Activities -->
+            <div class="card" onclick="openModal('eventsModal')">
+                <i class="fas fa-award" style="color: #d97706;"></i>
+                <h3>Events & Activities</h3>
+                <p>Annual functions, sports competitions, science exhibitions, cultural programs, and national festival celebrations.</p>
+                <span class="card-badge" style="background: #fef3c7; color: #d97706;">View Events →</span>
             </div>
+
         </div>
     </section>
 
-    <!-- FACILITIES -->
-    <section id="facilities" class="reveal">
-        <div class="section-header">
-            <h2>Campus Facilities</h2>
+    <!-- 5. Admission Enquiry Form (Classes Nursery to 10th individually) -->
+    <section id="admission">
+        <div class="section-title">
+            <h2>Online Admission Enquiry</h2>
             <div class="line"></div>
+            <p style="color: #64748b;">Fill out the form below to send your admission enquiry directly to the school office via WhatsApp.</p>
         </div>
-        <div class="cards-grid">
-            <div class="card">
-                <i class="fas fa-chalkboard-teacher"></i>
-                <h3>Spacious Classrooms</h3>
-                <p>Well-ventilated, clean, and well-furnished classrooms designed for focused and comfortable learning.</p>
-            </div>
-            <div class="card">
-                <i class="fas fa-laptop-code"></i>
-                <h3>Computer & Science Labs</h3>
-                <p>Practical learning facilities with well-maintained computer systems and science equipment.</p>
-            </div>
-            <div class="card">
-                <i class="fas fa-futbol"></i>
-                <h3>Sports & Playground</h3>
-                <p>Dedicated sports activities including Cricket, Kho-Kho, Kabaddi, Athletics, and indoor games.</p>
-            </div>
-            <div class="card">
-                <i class="fas fa-bus"></i>
-                <h3>Safe Transport Facility</h3>
-                <p>Reliable school conveyance covering Gulganj and nearby villages of Block Bijawar.</p>
-            </div>
+        <div class="admission-box">
+            <form onsubmit="sendWhatsApp(event)">
+                <div class="form-group">
+                    <label>Student's Full Name *</label>
+                    <input type="text" id="studentName" required placeholder="Enter student's name">
+                </div>
+                <div class="form-group">
+                    <label>Father's / Guardian's Name *</label>
+                    <input type="text" id="fatherName" required placeholder="Enter father's name">
+                </div>
+                <div class="form-group">
+                    <label>Select Class Applying For (Up to Class 10th) *</label>
+                    <select id="studentClass" required>
+                        <option value="">-- Choose Class --</option>
+                        <option value="Nursery">Nursery</option>
+                        <option value="LKG">LKG</option>
+                        <option value="UKG">UKG</option>
+                        <option value="Class 1st">Class 1st</option>
+                        <option value="Class 2nd">Class 2nd</option>
+                        <option value="Class 3rd">Class 3rd</option>
+                        <option value="Class 4th">Class 4th</option>
+                        <option value="Class 5th">Class 5th</option>
+                        <option value="Class 6th">Class 6th</option>
+                        <option value="Class 7th">Class 7th</option>
+                        <option value="Class 8th">Class 8th</option>
+                        <option value="Class 9th">Class 9th</option>
+                        <option value="Class 10th">Class 10th</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Parent's Mobile Number *</label>
+                    <input type="tel" id="mobile" required placeholder="Enter 10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Village / Address *</label>
+                    <textarea id="address" rows="2" required placeholder="Enter village/mohalla name"></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fab fa-whatsapp"></i> Send Enquiry on WhatsApp
+                </button>
+            </form>
         </div>
     </section>
 
-    <!-- GALLERY -->
-    <section id="gallery" class="bg-light reveal">
-        <div class="section-header">
-            <h2>School Gallery</h2>
-            <div class="line"></div>
-        </div>
-        <div class="gallery-grid">
-            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Classroom"></div>
-            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80" alt="Science Lab"></div>
-            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Library"></div>
-            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=600&q=80" alt="Sports"></div>
-        </div>
-    </section>
+    <!-- ================= POPUP MODALS ================= -->
 
-    <!-- ADMISSION ENQUIRY & CONTACT -->
-    <section id="admission" class="reveal">
-        <div class="section-header">
-            <h2>Admissions & Contact Us</h2>
-            <div class="line"></div>
+    <!-- Complaint Box Modal -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('complaintModal')">&times;</span>
+            <h3 style="color: #dc2626; margin-bottom: 15px;"><i class="fas fa-exclamation-circle"></i> School Complaint Box</h3>
+            <form onsubmit="submitComplaint(event)">
+                <div class="form-group">
+                    <label>Select Complaint Type *</label>
+                    <select id="compType" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="Teaching / Academic Issue">Teaching / Academic Issue</option>
+                        <option value="Discipline / Student Behavior">Discipline / Student Behavior</option>
+                        <option value="Cleanliness / Campus Facility">Cleanliness / Campus Facility</option>
+                        <option value="Fee / Office Related">Fee / Office Related</option>
+                        <option value="Other Suggestion / Complaint">Other Suggestion / Complaint</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Name & Mobile (Optional)</label>
+                    <input type="text" id="compSender" placeholder="Name / Mobile Number">
+                </div>
+                <div class="form-group">
+                    <label>Write Complaint Details *</label>
+                    <textarea id="compDetails" rows="3" required placeholder="Describe your issue clearly..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-camera"></i> Upload Image / Proof (Optional)</label>
+                    <input type="file" id="compImage" accept="image/*" onchange="previewImage(event)">
+                    <img id="imgPreview" style="max-width: 100%; max-height: 150px; margin-top: 10px; display: none; border-radius: 6px;">
+                </div>
+                <button type="submit" class="btn-submit" style="background: #dc2626;">
+                    <i class="fab fa-whatsapp"></i> Submit Complaint
+                </button>
+            </form>
         </div>
-        <div class="contact-grid" id="contact">
-            <div class="contact-info-box">
-                <h3>Get In Touch</h3>
-                <div class="info-item">
-                    <i class="fas fa-user-tie"></i>
-                    <div>
-                        <strong>Director:</strong>
-                        <p>Mr. Ramesh Jain</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <strong>School Address:</strong>
-                        <p>Post Gulganj, Tehsil Bijawar, Block: Bijawar, District: Chhatarpur, Madhya Pradesh - 471301</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-phone-volume"></i>
-                    <div>
-                        <strong>Contact Number:</strong>
-                        <p>+91 9179510666</p>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <i class="fas fa-clock"></i>
-                    <div>
-                        <strong>School & Office Timing:</strong>
-                        <p>Monday – Saturday: 8:30 AM to 3:30 PM</p>
-                    </div>
-                </div>
+    </div>
+
+    <!-- Fee Structure Modal -->
+    <div id="feeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('feeModal')">&times;</span>
+            <h3 style="color: var(--primary);"><i class="fas fa-rupee-sign"></i> Fee Structure (Session 2026-27)</h3>
+            <p style="font-size: 13px; color: #64748b; margin-top: 5px;">Gyan Sagar Public School, Gulganj</p>
+            <table class="fee-table">
+                <tr>
+                    <th>Class Group</th>
+                    <th>Admission Fee</th>
+                    <th>Monthly Tuition Fee</th>
+                </tr>
+                <tr>
+                    <td>Nursery, LKG, UKG</td>
+                    <td>₹ 500</td>
+                    <td>₹ 400 / month</td>
+                </tr>
+                <tr>
+                    <td>Class 1st to 5th</td>
+                    <td>₹ 700</td>
+                    <td>₹ 550 / month</td>
+                </tr>
+                <tr>
+                    <td>Class 6th to 8th</td>
+                    <td>₹ 900</td>
+                    <td>₹ 700 / month</td>
+                </tr>
+                <tr>
+                    <td>Class 9th & 10th</td>
+                    <td>₹ 1200</td>
+                    <td>₹ 900 / month</td>
+                </tr>
+            </table>
+            <p style="font-size: 12px; color: #dc2626; margin-top: 12px;">* Note: Fees can be updated at the school office. Exam fee is payable separately before half-yearly & annual exams.</p>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('resultModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-graduation-cap"></i> Check Exam Result</h3>
+            <div class="form-group">
+                <label>Select Class</label>
+                <select id="resClass">
+                    <option value="Class 1st">Class 1st</option>
+                    <option value="Class 2nd">Class 2nd</option>
+                    <option value="Class 3rd">Class 3rd</option>
+                    <option value="Class 4th">Class 4th</option>
+                    <option value="Class 5th">Class 5th</option>
+                    <option value="Class 6th">Class 6th</option>
+                    <option value="Class 7th">Class 7th</option>
+                    <option value="Class 8th">Class 8th</option>
+                    <option value="Class 9th">Class 9th</option>
+                    <option value="Class 10th">Class 10th</option>
+                </select>
             </div>
-
-            <div class="enquiry-form">
-                <h3>Online Admission Enquiry (2026-27)</h3>
-                <form onsubmit="submitEnquiry(event)">
-                    <div class="form-group">
-                        <input type="text" id="studentName" placeholder="Student's Full Name *" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="parentName" placeholder="Father / Guardian Name *" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="tel" id="phone" placeholder="Mobile Number (WhatsApp) *" required>
-                    </div>
-                    <div class="form-group">
-                        <select id="classApplying" required>
-                            <option value="">Select Class Applying For *</option>
-                            <option value="Nursery / KG">Nursery / LKG / UKG</option>
-                            <option value="Class 1 to 5">Class 1 to 5</option>
-                            <option value="Class 6 to 8">Class 6 to 8</option>
-                            <option value="Class 9 to 10">Class 9 to 10</option>
-                            <option value="Class 11 to 12">Class 11 to 12</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" rows="3" placeholder="Village Name / Any Query (Optional)"></textarea>
-                    </div>
-                    <button type="submit" class="btn-submit"><i class="fab fa-whatsapp"></i> Send Enquiry on WhatsApp</button>
-                </form>
+            <div class="form-group">
+                <label>Enter Roll Number</label>
+                <input type="text" id="resRoll" placeholder="e.g. 101">
             </div>
+            <button onclick="checkResult()" class="btn-submit" style="background: var(--primary);">Search Result</button>
+            <div id="resultOutput" style="margin-top: 15px; padding: 15px; background: #f1f5f9; border-radius: 8px; display: none;"></div>
         </div>
-    </section>
+    </div>
 
-    <!-- FOOTER -->
-    <footer>
+    <!-- Events & Activities Modal -->
+    <div id="eventsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('eventsModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-calendar-check"></i> Events & Activities</h3>
+            <ul style="padding-left: 20px; line-height: 1.9; font-size: 14px;">
+                <li><strong>Annual Cultural Function:</strong> Dance, drama, speeches, and prize distribution ceremony.</li>
+                <li><strong>Annual Sports Meet:</strong> Kho-Kho, Kabaddi, Cricket, Athletics, and Indoor Games.</li>
+                <li><strong>Science & Art Exhibition:</strong> Creative models and projects by students.</li>
+                <li><strong>National Festivals:</strong> Independence Day, Republic Day, Gandhi Jayanti, and Teachers' Day celebrations.</li>
+                <li><strong>Weekly Activities:</strong> Saturday Quiz, Debate, Handwriting & Drawing competitions.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Academics Dropdown Modals (Book List, Uniform, Calendar, TC) -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('bookModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-book"></i> Book List (2026-27)</h3>
+            <p style="font-size: 14px; line-height: 1.7;">
+                • <strong>Nursery to UKG:</strong> All-in-One Picture Book, Hindi Akshar Gyan, Number Book, Drawing & Rhymes.<br>
+                • <strong>Class 1st to 8th:</strong> MP Board / NCERT pattern textbooks (Hindi, English, Mathematics, EVS/Science, Social Science, Sanskrit, General Knowledge & Computer).<br>
+                • <strong>Class 9th & 10th:</strong> Complete MP Board NCERT Syllabus Books.<br><br>
+                <em>Note: Complete class-wise book list is available at the school reception counter.</em>
+            </p>
+        </div>
+    </div>
+
+    <div id="uniformModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('uniformModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-tshirt"></i> School Uniform Information</h3>
+            <p style="font-size: 14px; line-height: 1.7;">
+                • <strong>Regular Days (Mon, Tue, Thu, Fri):</strong> Sky Blue Shirt, Navy Blue Trousers/Skirt, School Tie, Belt, Black Shoes & White Socks.<br>
+                • <strong>Wednesday & Saturday (PT / House Dress):</strong> White Shirt, White Trousers/Skirt, White Canvas Shoes.<br>
+                • <strong>Winter Season:</strong> Navy Blue Sweater / Blazer with School Monogram.
+            </p>
+        </div>
+    </div>
+
+    <div id="calendarModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('calendarModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-calendar-alt"></i> Academic Calendar</h3>
+            <p style="font-size: 14px; line-height: 1.8;">
+                • <strong>New Session Begins:</strong> July 2026<br>
+                • <strong>Quarterly Exams:</strong> September 2026<br>
+                • <strong>Half-Yearly Exams:</strong> December 2026<br>
+                • <strong>Annual Sports & Cultural Week:</strong> January 2027<br>
+                • <strong>Annual Final Exams:</strong> March 2027
+            </p>
+        </div>
+    </div>
+
+    <div id="tcModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('tcModal')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-file-alt"></i> Transfer Certificate (TC)</h3>
+            <p style="font-size: 14px; line-height: 1.7;">
+                To apply for a Transfer Certificate (TC), parents must submit a written application at the school office after clearing all pending dues. TC is issued within 3 working days.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
         <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Gyan Sagar Public School</h4>
-                <p style="font-size: 14px;">Post Gulganj, Tehsil Bijawar, Dist. Chhatarpur (M.P.) - 471301. Dedicated to quality education since 2008.</p>
+            <div>
+                <h3>Gyan Sagar Public School</h3>
+                <p>Providing quality education and strong moral values since 2008. Guided by Director Ramesh Jain.</p>
             </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#academics">Academics</a></li>
-                    <li><a href="#facilities">Facilities</a></li>
-                </ul>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#quick-services">Student & Parent Corner</a>
+                <a href="#admission">Admission Form</a>
             </div>
-            <div class="footer-col">
-                <h4>Important Info</h4>
-                <ul>
-                    <li><a href="#admission">Admission Process</a></li>
-                    <li><a href="javascript:void(0)" onclick="openNotice()">Latest Notice Board</a></li>
-                    <li><a href="#admission">Transfer Certificate (TC)</a></li>
-                    <li><a href="#contact">Contact Office</a></li>
-                </ul>
+            <div>
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Post Gulganj, Block & Tehsil Bijawar,<br>District Chhatarpur, Madhya Pradesh - 471301</p>
+                <p><i class="fas fa-phone"></i> +91 999999999</p>
+                <p><i class="fas fa-envelope"></i> gspsgulganj@gmail.com</p>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2008 - 2026 Gyan Sagar Public School, Gulganj. All Rights Reserved.</p>
+        <div class="copyright">
+            &copy; 2026 Gyan Sagar Public School, Gulganj. All Rights Reserved.
         </div>
     </footer>
 
-    <!-- JAVASCRIPT FOR POPUP NOTICE, SMOOTH SCROLL REVEAL & WHATSAPP ENQUIRY -->
+    <!-- JavaScript -->
     <script>
-        // Page load hote hi Notice Board popup dikhane ke liye
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('noticePopup').classList.add('show');
-            }, 400);
-            revealSections();
+        // 1. Splash Screen Bottom-to-Up Transition on Load
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('splash-screen').classList.add('slide-up');
+            }, 1800); // 1.8 second logo dikhne ke baad upar khul jayega
         });
 
-        function openNotice() {
-            document.getElementById('noticePopup').classList.add('show');
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
         }
 
-        function closeNotice() {
-            document.getElementById('noticePopup').classList.remove('show');
+        // Modal Open/Close Functions
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
         }
-
-        function closeNoticeOutside(event) {
-            if (event.target.id === 'noticePopup') {
-                closeNotice();
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
             }
         }
 
-        // Mobile Menu Toggle
-        function toggleMenu() {
-            document.getElementById('nav-list').classList.toggle('active');
+        // Image Preview in Complaint Box
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('imgPreview');
+                output.src = reader.result;
+                output.style.display = 'block';
+            }
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
         }
 
-        function closeMenu() {
-            document.getElementById('nav-list').classList.remove('active');
+        // Complaint Submit via WhatsApp
+        function submitComplaint(e) {
+            e.preventDefault();
+            var type = document.getElementById('compType').value;
+            var sender = document.getElementById('compSender').value || "Anonymous";
+            var details = document.getElementById('compDetails').value;
+            var hasImage = document.getElementById('compImage').files.length > 0 ? "Yes (Please attach the selected image in WhatsApp)" : "No";
+
+            var msg = `*School Complaint Box - GSPS*%0A%0A` +
+                      `*Complaint Type:* ${type}%0A` +
+                      `*From:* ${sender}%0A` +
+                      `*Details:* ${details}%0A` +
+                      `*Image Attached:* ${hasImage}`;
+
+            window.open(`https://wa.me/91999999999?text=${msg}`, '_blank');
+            closeModal('complaintModal');
         }
 
-        // Scroll Reveal Animation
-        function revealSections() {
-            const reveals = document.querySelectorAll('.reveal');
-            reveals.forEach(section => {
-                const windowHeight = window.innerHeight;
-                const elementTop = section.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 80) {
-                    section.classList.add('active');
-                }
-            });
+        // Result Search Demo Function
+        function checkResult() {
+            var cls = document.getElementById('resClass').value;
+            var roll = document.getElementById('resRoll').value.trim();
+            var out = document.getElementById('resultOutput');
+
+            if(!roll) {
+                alert("Please enter Roll Number!");
+                return;
+            }
+            out.style.display = 'block';
+            out.innerHTML = `<strong>Roll No:</strong> ${roll} (${cls})<br>
+                             <strong>Status:</strong> <span style="color:#16a34a; font-weight:bold;">PASSED (First Division)</span><br>
+                             <small style="color:#64748b;">Note: Collect official marksheet from school office.</small>`;
         }
-        window.addEventListener('scroll', revealSections);
 
-        // WhatsApp Enquiry Form
-        function submitEnquiry(event) {
-            event.preventDefault();
-            
-            const schoolWhatsAppNumber = "919179510666";
+        // Admission Form WhatsApp
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            var name = document.getElementById('studentName').value;
+            var father = document.getElementById('fatherName').value;
+            var sClass = document.getElementById('studentClass').value;
+            var mobile = document.getElementById('mobile').value;
+            var address = document.getElementById('address').value;
 
-            const student = document.getElementById('studentName').value;
-            const parent = document.getElementById('parentName').value;
-            const phone = document.getElementById('phone').value;
-            const studentClass = document.getElementById('classApplying').value;
-            const msg = document.getElementById('message').value;
+            var message = `*New Admission Enquiry - Gyan Sagar Public School*%0A%0A` +
+                          `*Student Name:* ${name}%0A` +
+                          `*Father's Name:* ${father}%0A` +
+                          `*Class Applying For:* ${sClass}%0A` +
+                          `*Mobile:* ${mobile}%0A` +
+                          `*Address:* ${address}`;
 
-            const whatsappText = `*Admission Enquiry - Gyan Sagar Public School*%0A` +
-                                 `*Student Name:* ${student}%0A` +
-                                 `*Parent Name:* ${parent}%0A` +
-                                 `*Mobile:* ${phone}%0A` +
-                                 `*Class:* ${studentClass}%0A` +
-                                 `*Query/Village:* ${msg}`;
-
-            const url = `https://wa.me/${schoolWhatsAppNumber}?text=${whatsappText}`;
-            window.open(url, '_blank');
+            window.open(`https://wa.me/91999999999?text=${message}`, '_blank');
         }
     </script>
 </body>
