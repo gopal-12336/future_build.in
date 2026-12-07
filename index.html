@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Future Build English School (FBES) | Gulganj, Chhatarpur (M.P.)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -27,22 +27,34 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
             color: var(--text-dark);
             line-height: 1.6;
             background-color: var(--white);
-            overflow-x: hidden;
+            position: relative;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
         }
 
         /* --- BOTTOM-TO-UP LOGO SPLASH SCREEN --- */
         .splash-screen {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             background: linear-gradient(135deg, #061529, var(--primary-color));
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            text-align: center;
+            padding: 20px;
             z-index: 10000;
             transition: opacity 0.6s ease, visibility 0.6s ease;
         }
@@ -53,8 +65,8 @@
         }
 
         .splash-logo {
-            width: 115px;
-            height: 115px;
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid var(--secondary-color);
@@ -66,9 +78,7 @@
             color: var(--white);
             margin-top: 18px;
             font-size: 22px;
-            letter-spacing: 1px;
-            text-align: center;
-            padding: 0 15px;
+            letter-spacing: 0.5px;
             opacity: 0;
             animation: fadeUpText 0.8s var(--ease-smooth) 0.4s forwards;
         }
@@ -82,19 +92,21 @@
         }
 
         @keyframes logoBottomUp {
-            0% { opacity: 0; transform: translateY(90px) scale(0.7); }
+            0% { opacity: 0; transform: translateY(80px) scale(0.75); }
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes fadeUpText {
-            0% { opacity: 0; transform: translateY(20px); }
+            0% { opacity: 0; transform: translateY(18px); }
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- COMMON MODAL / POPUP STYLES (Notice, Complaint, Book List, Uniform, Fee, Results) --- */
+        /* --- COMMON MODAL / POPUP STYLES --- */
         .modal-overlay {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             background: rgba(6, 21, 41, 0.78);
             backdrop-filter: blur(4px);
             display: flex;
@@ -114,15 +126,16 @@
 
         .modal-box {
             background: var(--white);
-            max-width: 540px;
+            max-width: 520px;
             width: 100%;
-            max-height: 88vh;
+            max-height: 86vh;
             overflow-y: auto;
             border-radius: 14px;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
             border: 3px solid var(--secondary-color);
-            transform: scale(0.88) translateY(20px);
+            transform: scale(0.9) translateY(15px);
             transition: transform 0.4s var(--ease-smooth);
+            margin: 0 auto;
         }
 
         .modal-overlay.show .modal-box {
@@ -132,7 +145,7 @@
         .modal-header {
             background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
             color: var(--white);
-            padding: 15px 20px;
+            padding: 14px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -143,10 +156,10 @@
         }
 
         .modal-header h3 {
-            font-size: 18px;
+            font-size: 16px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             color: var(--secondary-color);
         }
 
@@ -154,24 +167,25 @@
             background: rgba(255, 255, 255, 0.15);
             border: none;
             color: var(--white);
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             font-size: 20px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
             transition: all 0.3s var(--ease-smooth);
         }
 
         .close-modal:hover, .close-modal:active {
             background: var(--accent-red);
-            transform: rotate(90deg) scale(1.1);
+            transform: rotate(90deg);
         }
 
         .modal-body {
-            padding: 22px;
+            padding: 20px 18px;
             background: #fffdf9;
         }
 
@@ -179,7 +193,7 @@
             display: inline-block;
             background: var(--accent-red);
             color: var(--white);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: bold;
             padding: 4px 12px;
             border-radius: 20px;
@@ -191,12 +205,12 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 12px;
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
         .info-table th, .info-table td {
             border: 1px solid #ddd;
-            padding: 9px 10px;
+            padding: 8px;
             text-align: left;
         }
 
@@ -211,82 +225,84 @@
 
         /* --- TOP BAR --- */
         .top-bar {
+            width: 100%;
             background-color: var(--primary-color);
             color: var(--white);
-            padding: 8px 5%;
+            padding: 8px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 13px;
+            font-size: 12.5px;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
+        }
+
+        .top-bar div {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
         }
 
         .top-bar a {
             color: var(--white);
             text-decoration: none;
-            margin-right: 15px;
-            transition: color 0.3s ease;
-        }
-
-        .top-bar a:hover {
-            color: var(--secondary-color);
+            word-break: break-all;
         }
 
         .top-bar i {
             color: var(--secondary-color);
-            margin-right: 5px;
+            margin-right: 4px;
         }
 
-        /* --- HEADER & NAVBAR WITH DROPDOWNS --- */
+        /* --- HEADER & NAVBAR --- */
         header {
+            width: 100%;
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(8px);
             box-shadow: 0 4px 20px rgba(0,0,0,0.08);
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 12px 5%;
+            padding: 10px 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
 
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 12px;
-            transition: transform 0.3s var(--ease-smooth);
-        }
-
-        .logo-area:hover {
-            transform: scale(1.02);
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
         }
 
         .school-logo {
-            width: 56px;
-            height: 56px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
             object-fit: cover;
             border: 2px solid var(--secondary-color);
             box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-            transition: transform 0.4s var(--ease-smooth);
+            flex-shrink: 0;
         }
 
-        .school-logo:hover {
-            transform: rotate(6deg) scale(1.06);
+        .school-title {
+            min-width: 0;
         }
 
         .school-title h1 {
-            font-size: 19px;
+            font-size: 18px;
             color: var(--primary-color);
             line-height: 1.2;
             text-transform: uppercase;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.3px;
         }
 
         .school-title p {
-            font-size: 12px;
+            font-size: 11.5px;
             color: var(--text-muted);
             font-weight: 600;
         }
@@ -294,7 +310,7 @@
         nav ul {
             list-style: none;
             display: flex;
-            gap: 20px;
+            gap: 18px;
             align-items: center;
         }
 
@@ -306,7 +322,7 @@
             text-decoration: none;
             color: var(--primary-color);
             font-weight: 600;
-            font-size: 15px;
+            font-size: 14.5px;
             padding: 6px 0;
             display: inline-flex;
             align-items: center;
@@ -318,12 +334,11 @@
             color: var(--accent-red);
         }
 
-        /* Dropdown Menu Styling */
         .dropdown-menu {
             position: absolute;
             top: 100%;
             left: 0;
-            min-width: 210px;
+            min-width: 205px;
             background: var(--white);
             border-radius: 8px;
             box-shadow: 0 12px 30px rgba(0,0,0,0.15);
@@ -331,12 +346,11 @@
             padding: 8px 0;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(12px);
+            transform: translateY(10px);
             transition: all 0.3s var(--ease-smooth);
             z-index: 1100;
             display: flex;
             flex-direction: column;
-            gap: 0;
         }
 
         .dropdown:hover .dropdown-menu,
@@ -355,28 +369,21 @@
             width: 100%;
             font-size: 14px;
             color: var(--primary-color);
-            transition: background 0.25s ease, padding-left 0.25s ease, color 0.25s ease;
         }
 
         .dropdown-menu li a:hover, .dropdown-menu li a:active {
             background: #f1f5f9;
             color: var(--accent-red);
-            padding-left: 22px;
         }
 
         .btn-admission {
             background: var(--accent-red);
             color: var(--white) !important;
-            padding: 10px 18px;
+            padding: 9px 16px;
             border-radius: 6px;
             font-weight: bold;
             animation: pulse 2s infinite;
-            transition: transform 0.25s var(--ease-smooth), background 0.3s ease;
-        }
-
-        .btn-admission:hover, .btn-admission:active {
-            background: var(--primary-color);
-            transform: translateY(-2px) scale(1.03);
+            justify-content: center;
         }
 
         @keyframes pulse {
@@ -392,97 +399,128 @@
             color: var(--primary-color);
             padding: 6px 10px;
             border-radius: 6px;
+            flex-shrink: 0;
         }
 
-        /* --- NEWS TICKER --- */
+        /* --- RESPONSIVE CSS NEWS TICKER (No Marquee Overflow) --- */
         .ticker-wrap {
+            width: 100%;
             background: #eef2f6;
             border-bottom: 1px solid #ddd;
-            padding: 8px 5%;
+            padding: 8px 4%;
             display: flex;
             align-items: center;
-            font-size: 14px;
+            font-size: 13.5px;
+            overflow: hidden;
         }
 
         .ticker-badge {
             background: var(--primary-color);
             color: var(--white);
-            padding: 4px 12px;
+            padding: 4px 10px;
             font-weight: bold;
+            font-size: 12px;
             border-radius: 4px;
-            margin-right: 15px;
+            margin-right: 12px;
             white-space: nowrap;
             cursor: pointer;
-            transition: background 0.3s ease, transform 0.2s ease;
+            flex-shrink: 0;
+            z-index: 2;
         }
 
-        .ticker-badge:hover, .ticker-badge:active {
-            background: var(--accent-red);
-            transform: scale(1.04);
+        .ticker-track {
+            flex: 1;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
         }
 
-        /* --- HERO BANNER --- */
+        .ticker-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: tickerScroll 22s linear infinite;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .ticker-wrap:hover .ticker-text {
+            animation-play-state: paused;
+        }
+
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- HERO BANNER (Centered & Mobile Fixed) --- */
         .hero {
-            background: linear-gradient(rgba(11, 37, 69, 0.65), rgba(11, 37, 69, 0.65)), 
-                        url('banner.jpeg') center/cover no-repeat;
-            height: 82vh;
+            width: 100%;
+            min-height: 75vh;
+            background: linear-gradient(rgba(11, 37, 69, 0.68), rgba(11, 37, 69, 0.72)), 
+                        url('banner.jpeg') center center / cover no-repeat;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
             color: var(--white);
-            padding: 0 20px;
+            padding: 50px 20px;
         }
 
         .hero-content {
-            max-width: 850px;
-            animation: heroFadeUp 0.9s var(--ease-smooth) forwards;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            animation: heroFadeUp 0.85s var(--ease-smooth) forwards;
         }
 
         @keyframes heroFadeUp {
-            from { opacity: 0; transform: translateY(28px); }
+            from { opacity: 0; transform: translateY(25px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-content span {
             background: var(--secondary-color);
             color: var(--primary-color);
-            padding: 6px 16px;
+            padding: 6px 14px;
             border-radius: 20px;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 12px;
             text-transform: uppercase;
             display: inline-block;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
         .hero-content h2 {
-            font-size: 42px;
+            font-size: 40px;
             margin: 16px 0;
-            line-height: 1.2;
+            line-height: 1.25;
             text-shadow: 1px 2px 6px rgba(0,0,0,0.45);
         }
 
         .hero-content p {
-            font-size: 18px;
-            margin-bottom: 28px;
+            font-size: 17px;
+            margin-bottom: 26px;
             color: #f0f0f0;
         }
 
         .hero-btns {
             display: flex;
-            gap: 15px;
+            gap: 14px;
             justify-content: center;
+            align-items: center;
             flex-wrap: wrap;
         }
 
         .btn-primary, .btn-outline {
-            padding: 13px 30px;
+            padding: 13px 26px;
             text-decoration: none;
             font-weight: bold;
+            font-size: 15px;
             border-radius: 6px;
-            transition: all 0.35s var(--ease-smooth);
+            transition: all 0.3s var(--ease-smooth);
             cursor: pointer;
+            display: inline-block;
+            text-align: center;
         }
 
         .btn-primary {
@@ -494,64 +532,61 @@
 
         .btn-primary:hover, .btn-primary:active {
             background: var(--white);
-            transform: translateY(-4px) scale(1.03);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            transform: translateY(-3px);
         }
 
         .btn-outline {
             border: 2px solid var(--white);
             color: var(--white);
+            background: transparent;
         }
 
         .btn-outline:hover, .btn-outline:active {
             background: var(--white);
             color: var(--primary-color);
-            transform: translateY(-4px) scale(1.03);
+            transform: translateY(-3px);
         }
 
-        /* --- STATS COUNTER --- */
+        /* --- QUICK HIGHLIGHTS / STATS --- */
         .stats-bar {
+            width: 100%;
             background: var(--primary-color);
             color: var(--white);
-            padding: 35px 5%;
+            padding: 30px 4%;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
             text-align: center;
         }
 
         .stat-box {
-            padding: 15px;
+            padding: 12px 8px;
             border-radius: 8px;
-            transition: transform 0.35s var(--ease-smooth), background 0.35s ease;
-        }
-
-        .stat-box:hover, .stat-box:active {
-            transform: translateY(-6px) scale(1.03);
-            background: rgba(255, 255, 255, 0.06);
+            transition: transform 0.3s var(--ease-smooth);
         }
 
         .stat-box h3 {
-            font-size: 32px;
+            font-size: 28px;
             color: var(--secondary-color);
         }
 
         .stat-box p {
-            font-size: 14px;
+            font-size: 13px;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             margin-top: 4px;
         }
 
         /* --- SECTIONS & REVEAL --- */
         section {
-            padding: 70px 5%;
+            width: 100%;
+            padding: 60px 4%;
         }
 
         .reveal {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+            transform: translateY(24px);
+            transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
         }
 
         .reveal.active {
@@ -561,11 +596,11 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 38px;
         }
 
         .section-header h2 {
-            font-size: 32px;
+            font-size: 30px;
             color: var(--primary-color);
             margin-bottom: 10px;
         }
@@ -576,19 +611,16 @@
             background: var(--secondary-color);
             margin: 0 auto;
             border-radius: 2px;
-            transition: width 0.4s var(--ease-smooth);
-        }
-
-        section:hover .section-header .line {
-            width: 110px;
         }
 
         /* --- ABOUT & DIRECTOR MESSAGE --- */
         .about-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            gap: 35px;
             align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .about-img {
@@ -600,111 +632,108 @@
         .about-img img {
             width: 100%;
             display: block;
-            transition: transform 0.6s var(--ease-smooth);
+            transition: transform 0.5s var(--ease-smooth);
         }
 
         .about-img:hover img, .about-img:active img {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         .about-text h3 {
             color: var(--primary-color);
-            font-size: 24px;
-            margin-bottom: 15px;
+            font-size: 23px;
+            margin-bottom: 14px;
         }
 
         .about-text p {
             color: var(--text-muted);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+            font-size: 15px;
         }
 
         .udise-badge {
             display: inline-block;
             background: #eef2f6;
             color: var(--primary-color);
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 6px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 600;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             border-left: 3px solid var(--secondary-color);
         }
 
         .director-box {
             background: var(--light-bg);
-            padding: 20px;
+            padding: 18px;
             border-left: 4px solid var(--primary-color);
-            margin-top: 20px;
+            margin-top: 18px;
             border-radius: 6px;
-            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s ease, border-color 0.35s ease;
         }
 
-        .director-box:hover, .director-box:active {
-            transform: translateX(6px);
-            border-left-color: var(--secondary-color);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        }
-
-        /* --- CARDS (Academics / Complaint Box / Fee / Results / Facilities / Events) --- */
+        /* --- CARDS GRID --- */
         .bg-light {
             background: var(--light-bg);
         }
 
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .card {
             background: var(--white);
-            padding: 32px 25px;
+            padding: 28px 20px;
             border-radius: 10px;
             box-shadow: 0 6px 18px rgba(0,0,0,0.06);
             text-align: center;
             border-top: 4px solid var(--primary-color);
             cursor: pointer;
-            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth), border-color 0.3s ease;
+            transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s var(--ease-smooth), border-color 0.3s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
         .card:hover, .card:active {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 18px 35px rgba(11, 37, 69, 0.14);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(11, 37, 69, 0.12);
             border-top-color: var(--secondary-color);
         }
 
         .card i {
-            font-size: 40px;
+            font-size: 38px;
             color: var(--primary-color);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             display: inline-block;
-            transition: transform 0.4s var(--ease-smooth), color 0.3s ease;
+            transition: transform 0.35s var(--ease-smooth), color 0.3s ease;
         }
 
         .card:hover i, .card:active i {
-            transform: scale(1.18) rotate(-5deg);
+            transform: scale(1.12);
             color: var(--accent-red);
         }
 
         .card h3 {
             margin-bottom: 10px;
             color: var(--primary-color);
+            font-size: 19px;
         }
 
         .card p {
             color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .card-action-btn {
             display: inline-block;
             background: #eef2f6;
             color: var(--primary-color);
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 5px;
             font-size: 13px;
             font-weight: bold;
@@ -712,7 +741,7 @@
             transition: all 0.3s ease;
         }
 
-        .card:hover .card-action-btn {
+        .card:hover .card-action-btn, .card:active .card-action-btn {
             background: var(--primary-color);
             color: var(--white);
         }
@@ -723,31 +752,31 @@
             border-radius: 10px;
             overflow: hidden;
             box-shadow: 0 6px 18px rgba(0,0,0,0.07);
-            transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s ease;
+            transition: transform 0.35s var(--ease-smooth);
             border-bottom: 4px solid var(--secondary-color);
         }
 
         .event-card:hover, .event-card:active {
-            transform: translateY(-8px);
-            box-shadow: 0 16px 32px rgba(0,0,0,0.14);
+            transform: translateY(-6px);
         }
 
         .event-banner {
             background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
             color: var(--white);
-            padding: 18px 20px;
+            padding: 16px 18px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .event-banner i {
-            font-size: 28px;
+            font-size: 26px;
             color: var(--secondary-color);
+            flex-shrink: 0;
         }
 
         .event-content {
-            padding: 20px;
+            padding: 18px;
         }
 
         .event-content p {
@@ -758,14 +787,16 @@
         /* --- CAMPUS GALLERY --- */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .gallery-item {
             overflow: hidden;
             border-radius: 10px;
-            height: 220px;
+            height: 210px;
             box-shadow: 0 6px 16px rgba(0,0,0,0.1);
         }
 
@@ -773,54 +804,55 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.55s var(--ease-smooth), filter 0.4s ease;
+            transition: transform 0.5s var(--ease-smooth);
         }
 
         .gallery-item:hover img, .gallery-item:active img {
-            transform: scale(1.1);
-            filter: brightness(1.06);
+            transform: scale(1.08);
         }
 
         /* --- FORM & CONTACT SECTION --- */
         .contact-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .contact-info-box {
             background: var(--primary-color);
             color: var(--white);
-            padding: 35px;
+            padding: 30px 24px;
             border-radius: 12px;
             box-shadow: 0 12px 28px rgba(11, 37, 69, 0.18);
         }
 
         .contact-info-box h3 {
             color: var(--secondary-color);
-            margin-bottom: 20px;
-            font-size: 24px;
+            margin-bottom: 18px;
+            font-size: 22px;
         }
 
         .info-item {
             display: flex;
-            gap: 15px;
-            margin-bottom: 16px;
+            gap: 12px;
+            margin-bottom: 14px;
             align-items: flex-start;
-            padding: 8px;
+            padding: 6px;
             border-radius: 8px;
-            transition: background 0.3s ease, transform 0.3s var(--ease-smooth);
-        }
-
-        .info-item:hover, .info-item:active {
-            background: rgba(255, 255, 255, 0.08);
-            transform: translateX(6px);
         }
 
         .info-item i {
             color: var(--secondary-color);
-            font-size: 20px;
+            font-size: 18px;
             margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .info-item div {
+            min-width: 0;
+            word-break: break-word;
         }
 
         .info-item a {
@@ -830,8 +862,8 @@
 
         .social-links {
             display: flex;
-            gap: 12px;
-            margin-top: 20px;
+            gap: 10px;
+            margin-top: 18px;
             flex-wrap: wrap;
         }
 
@@ -839,10 +871,10 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 16px;
+            padding: 10px 14px;
             border-radius: 6px;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 600;
             color: var(--white);
             background: rgba(255, 255, 255, 0.12);
@@ -853,19 +885,19 @@
         .social-btn:hover, .social-btn:active {
             background: var(--secondary-color);
             color: var(--primary-color);
-            transform: translateY(-3px);
         }
 
         .enquiry-form {
-            background: var(--light-bg);
-            padding: 35px;
+            background: var(--white);
+            padding: 30px 24px;
             border-radius: 12px;
             box-shadow: 0 8px 22px rgba(0,0,0,0.06);
         }
 
         .enquiry-form h3 {
             color: var(--primary-color);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            font-size: 21px;
         }
 
         .form-group {
@@ -882,56 +914,54 @@
 
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 11px 14px;
+            padding: 11px 12px;
             border: 1.5px solid #d0d7de;
             border-radius: 6px;
             font-size: 14px;
             background: var(--white);
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(11, 37, 69, 0.12);
         }
 
         .btn-submit {
             background: var(--primary-color);
             color: var(--white);
             border: none;
-            padding: 13px 25px;
+            padding: 13px 20px;
             width: 100%;
-            font-size: 16px;
+            font-size: 15.5px;
             font-weight: bold;
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.35s var(--ease-smooth);
+            transition: all 0.3s var(--ease-smooth);
         }
 
         .btn-submit:hover, .btn-submit:active {
             background: #128C7E;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 22px rgba(18, 140, 126, 0.3);
         }
 
         /* --- FOOTER --- */
         footer {
+            width: 100%;
             background: #061529;
             color: #cccccc;
-            padding: 50px 5% 20px;
+            padding: 45px 4% 20px;
         }
 
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto 28px;
         }
 
         .footer-col h4 {
             color: var(--white);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             border-bottom: 2px solid var(--secondary-color);
             display: inline-block;
             padding-bottom: 5px;
@@ -949,54 +979,80 @@
             color: #cccccc;
             text-decoration: none;
             font-size: 14px;
-            display: inline-block;
-            transition: color 0.3s ease, transform 0.3s var(--ease-smooth);
-        }
-
-        .footer-col ul li a:hover, .footer-col ul li a:active {
-            color: var(--secondary-color);
-            transform: translateX(5px);
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 20px;
+            padding-top: 18px;
             border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 13px;
+            font-size: 12.5px;
         }
 
-        /* --- RESPONSIVE MOBILE VIEW --- */
+        /* --- ANDROID / MOBILE RESPONSIVE FIXES --- */
         @media (max-width: 850px) {
+            .top-bar {
+                justify-content: center;
+                text-align: center;
+                padding: 8px 12px;
+            }
+            .top-bar div {
+                justify-content: center;
+            }
+            header {
+                padding: 10px 14px;
+            }
+            .school-logo {
+                width: 44px;
+                height: 44px;
+            }
+            .school-title h1 {
+                font-size: 15px;
+            }
+            .school-title p {
+                font-size: 11px;
+            }
             nav ul {
                 display: flex;
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: stretch;
                 position: absolute;
-                top: 75px;
+                top: 100%;
                 left: 0;
+                right: 0;
                 width: 100%;
                 background: var(--white);
-                padding: 0 25px;
+                padding: 0 20px;
                 max-height: 0;
                 overflow: hidden;
                 opacity: 0;
-                box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-                transition: max-height 0.45s var(--ease-smooth), opacity 0.35s ease, padding 0.35s ease;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                transition: max-height 0.4s var(--ease-smooth), opacity 0.3s ease, padding 0.3s ease;
             }
             nav ul.active {
-                max-height: 600px;
+                max-height: 620px;
                 opacity: 1;
-                padding: 20px 25px;
+                padding: 18px 20px;
             }
             nav ul li {
                 width: 100%;
+                border-bottom: 1px solid #f1f5f9;
+            }
+            nav ul li:last-child {
+                border-bottom: none;
+                margin-top: 8px;
+            }
+            nav ul li a {
+                width: 100%;
+                padding: 10px 0;
+                justify-content: space-between;
             }
             .dropdown-menu {
                 position: static;
+                width: 100%;
                 box-shadow: none;
                 border-top: none;
                 border-left: 3px solid var(--secondary-color);
-                margin-left: 12px;
+                margin-left: 8px;
                 padding: 4px 0;
                 display: none;
                 opacity: 1;
@@ -1009,11 +1065,50 @@
             .menu-toggle {
                 display: block;
             }
+            .hero {
+                min-height: 68vh;
+                padding: 40px 16px;
+                background-position: center center;
+            }
             .hero-content h2 {
-                font-size: 28px;
+                font-size: 26px;
+            }
+            .hero-content p {
+                font-size: 15px;
+            }
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            .hero-btns .btn-primary,
+            .hero-btns .btn-outline {
+                width: 100%;
+            }
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 24px 14px;
+                gap: 12px;
+            }
+            .stat-box h3 {
+                font-size: 24px;
+            }
+            section {
+                padding: 48px 16px;
+            }
+            .section-header h2 {
+                font-size: 24px;
             }
             .about-grid, .contact-grid {
                 grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .cards-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-info-box, .enquiry-form {
+                padding: 24px 18px;
             }
         }
     </style>
@@ -1036,26 +1131,26 @@
             </div>
             <div class="modal-body">
                 <span class="notice-tag">ADMISSIONS OPEN 2026-27</span>
-                <h4 style="color: var(--primary-color); font-size: 20px; margin-bottom: 8px;">Future Build English School (FBES)</h4>
+                <h4 style="color: var(--primary-color); font-size: 19px; margin-bottom: 8px;">Future Build English School (FBES)</h4>
                 <p style="font-size: 14px; color: #555;">Admissions are open for <strong>Nursery to Class 8th</strong> at Village Gulganj, Bijawar Block, Chhatarpur (M.P.).</p>
-                <ul style="list-style: none; margin: 14px 0 20px;">
-                    <li style="padding: 7px 0; border-bottom: 1px dashed #ddd; font-size: 14px;"><i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 8px;"></i> Recognized Co-Educational English-Medium School (UDISE: 23090308413).</li>
-                    <li style="padding: 7px 0; border-bottom: 1px dashed #ddd; font-size: 14px;"><i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 8px;"></i> Book List, Fee Structure & Online Complaint Box now available on website.</li>
-                    <li style="padding: 7px 0; font-size: 14px;"><i class="fas fa-phone-alt" style="color: var(--primary-color); margin-right: 8px;"></i> <strong>Helpline:</strong> +91 70002 18601</li>
+                <ul style="list-style: none; margin: 14px 0 18px;">
+                    <li style="padding: 7px 0; border-bottom: 1px dashed #ddd; font-size: 13.5px;"><i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 8px;"></i> Recognized Co-Educational English-Medium School (UDISE: 23090308413).</li>
+                    <li style="padding: 7px 0; border-bottom: 1px dashed #ddd; font-size: 13.5px;"><i class="fas fa-check-circle" style="color: var(--primary-color); margin-right: 8px;"></i> Book List, Fee Structure & Online Complaint Box available online.</li>
+                    <li style="padding: 7px 0; font-size: 13.5px;"><i class="fas fa-phone-alt" style="color: var(--primary-color); margin-right: 8px;"></i> <strong>Helpline:</strong> +91 70002 18601</li>
                 </ul>
                 <div style="display: flex; gap: 10px;">
-                    <a href="#admission" onclick="closeModal('noticePopup')" style="flex: 1; background: var(--primary-color); color: #fff; text-align: center; padding: 11px; border-radius: 6px; text-decoration: none; font-weight: bold;">Apply Now</a>
-                    <button onclick="closeModal('noticePopup')" style="background: #e9ecef; border: none; padding: 11px 18px; border-radius: 6px; font-weight: 600; cursor: pointer;">Close</button>
+                    <a href="#admission" onclick="closeModal('noticePopup')" style="flex: 1; background: var(--primary-color); color: #fff; text-align: center; padding: 11px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">Apply Now</a>
+                    <button onclick="closeModal('noticePopup')" style="background: #e9ecef; border: none; padding: 11px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;">Close</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 2. COMPLAINT BOX MODAL (With Complaint Type & Image Upload) -->
+    <!-- 2. COMPLAINT BOX MODAL -->
     <div class="modal-overlay" id="complaintModal" onclick="closeModalOutside(event, 'complaintModal')">
         <div class="modal-box">
             <div class="modal-header">
-                <h3><i class="fas fa-comment-medical"></i> Student & Parent Complaint Box</h3>
+                <h3><i class="fas fa-comment-medical"></i> Complaint & Feedback Box</h3>
                 <button class="close-modal" onclick="closeModal('complaintModal')">&times;</button>
             </div>
             <div class="modal-body">
@@ -1103,7 +1198,7 @@
                 <button class="close-modal" onclick="closeModal('bookListModal')">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="font-size: 14px; color: #555;">Class-wise prescribed English-medium textbooks & notebooks list for Future Build English School:</p>
+                <p style="font-size: 13.5px; color: #555;">Class-wise prescribed English-medium textbooks & notebooks list:</p>
                 <table class="info-table">
                     <tr>
                         <th>Class</th>
@@ -1126,7 +1221,7 @@
                         <td>English, Hindi, Sanskrit, Mathematics, Science, Social Science, Computer & General Knowledge</td>
                     </tr>
                 </table>
-                <p style="font-size: 13px; color: var(--accent-red); margin-top: 12px;">* Complete book set details are also available at the School Administrative Office.</p>
+                <p style="font-size: 12.5px; color: var(--accent-red); margin-top: 12px;">* Complete book set details are also available at the School Administrative Office.</p>
             </div>
         </div>
     </div>
@@ -1192,7 +1287,7 @@
                         <td>Contact Office</td>
                     </tr>
                 </table>
-                <div style="margin-top: 15px; background: #eef2f6; padding: 12px; border-radius: 6px; font-size: 13.5px;">
+                <div style="margin-top: 14px; background: #eef2f6; padding: 12px; border-radius: 6px; font-size: 13px;">
                     <strong>Note:</strong> For exact monthly/quarterly fee slip and sibling concession details, call <strong>+91 70002 18601</strong> or visit the School Administrative Office.
                 </div>
             </div>
@@ -1207,7 +1302,7 @@
                 <button class="close-modal" onclick="closeModal('resultsModal')">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="font-size: 14px; color: #555; margin-bottom: 14px;">Enter Student Details to request Digital Marksheet / Result Status on WhatsApp:</p>
+                <p style="font-size: 13.5px; color: #555; margin-bottom: 14px;">Enter Student Details to request Digital Marksheet / Result Status on WhatsApp:</p>
                 <form onsubmit="checkResultWhatsApp(event)">
                     <div class="form-group">
                         <label>Student Name *</label>
@@ -1251,7 +1346,7 @@
         </div>
     </div>
 
-    <!-- HEADER & NAVIGATION WITH DROPDOWNS -->
+    <!-- HEADER & NAVIGATION -->
     <header>
         <div class="logo-area">
             <img src="logo.png" alt="FBES Logo" class="school-logo">
@@ -1268,7 +1363,7 @@
                 <li><a href="#home" onclick="closeMenu()">Home</a></li>
                 <li><a href="#about" onclick="closeMenu()">About Us</a></li>
                 
-                <!-- ACADEMICS DROPDOWN (Book List, Uniform Info, Results) -->
+                <!-- ACADEMICS DROPDOWN -->
                 <li class="dropdown" onclick="toggleDropdown(this)">
                     <a href="javascript:void(0)">Academics <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
                     <ul class="dropdown-menu">
@@ -1282,7 +1377,7 @@
                 <li><a href="#events" onclick="closeMenu()">Events</a></li>
                 <li><a href="#facilities" onclick="closeMenu()">Facilities</a></li>
 
-                <!-- CONTACT DROPDOWN (Call & Email) -->
+                <!-- CONTACT DROPDOWN -->
                 <li class="dropdown" onclick="toggleDropdown(this)">
                     <a href="javascript:void(0)">Contact <i class="fas fa-chevron-down" style="font-size: 11px;"></i></a>
                     <ul class="dropdown-menu">
@@ -1300,9 +1395,11 @@
     <!-- LATEST NEWS TICKER -->
     <div class="ticker-wrap">
         <span class="ticker-badge" onclick="openModal('noticePopup')" title="Click to view Notice Board">LATEST UPDATES</span>
-        <marquee behavior="scroll" direction="left">
-            Admissions Open for Academic Session 2026-27 (Nursery to Class 8th) at Future Build English School (FBES), Gulganj | UDISE Code: 23090308413 | Book List, Fee Structure & Online Complaint Box Available | Contact: +91 70002 18601.
-        </marquee>
+        <div class="ticker-track">
+            <div class="ticker-text">
+                Admissions Open for Academic Session 2026-27 (Nursery to Class 8th) at Future Build English School (FBES), Gulganj • UDISE Code: 23090308413 • Book List, Fee Structure & Online Complaint Box Available • Contact: +91 70002 18601
+            </div>
+        </div>
     </div>
 
     <!-- HERO SECTION -->
@@ -1313,7 +1410,7 @@
             <p>Shaping confident, disciplined, and bright young minds in Village Gulganj & Bijawar Block with quality English-medium education from Nursery to Class 8th.</p>
             <div class="hero-btns">
                 <a href="#admission" class="btn-primary">Apply for Admission</a>
-                <button onclick="openModal('complaintModal')" class="btn-outline" style="background: transparent;">Complaint / Feedback Box</button>
+                <button onclick="openModal('complaintModal')" class="btn-outline">Complaint / Feedback Box</button>
             </div>
         </div>
     </section>
@@ -1362,14 +1459,13 @@
         </div>
     </section>
 
-    <!-- ACADEMICS & STUDENT PORTAL CARDS (Complaint Box, Fee Structure, Results, Book List) -->
+    <!-- ACADEMICS & STUDENT PORTAL CARDS -->
     <section id="academics" class="bg-light reveal">
         <div class="section-header">
             <h2>Academics & Student Services</h2>
             <div class="line"></div>
         </div>
         <div class="cards-grid">
-            <!-- Card 1: Complaint Box -->
             <div class="card" onclick="openModal('complaintModal')">
                 <div>
                     <i class="fas fa-comment-dots"></i>
@@ -1379,7 +1475,6 @@
                 <span class="card-action-btn">Open Complaint Box &rarr;</span>
             </div>
 
-            <!-- Card 2: Fee Structure -->
             <div class="card" onclick="openModal('feeModal')">
                 <div>
                     <i class="fas fa-rupee-sign"></i>
@@ -1389,7 +1484,6 @@
                 <span class="card-action-btn">View Fee Details &rarr;</span>
             </div>
 
-            <!-- Card 3: Results -->
             <div class="card" onclick="openModal('resultsModal')">
                 <div>
                     <i class="fas fa-award"></i>
@@ -1399,7 +1493,6 @@
                 <span class="card-action-btn">Check Results &rarr;</span>
             </div>
 
-            <!-- Card 4: Book List & Uniform -->
             <div class="card" onclick="openModal('bookListModal')">
                 <div>
                     <i class="fas fa-book-open"></i>
@@ -1500,7 +1593,7 @@
         </div>
     </section>
 
-    <!-- ADMISSION ENQUIRY & CONTACT (Individual Classes Nursery to 8th) -->
+    <!-- ADMISSION ENQUIRY & CONTACT -->
     <section id="admission" class="bg-light reveal">
         <div class="section-header">
             <h2>Admissions & Contact Us</h2>
@@ -1627,18 +1720,16 @@
     <script>
         const schoolWhatsAppNumber = "917000218601";
 
-        // Splash Screen & Auto Notice Board
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('splashScreen').classList.add('hide');
                 setTimeout(() => {
                     openModal('noticePopup');
                 }, 400);
-            }, 1400);
+            }, 1300);
             revealSections();
         });
 
-        // Generic Modal Controls
         function openModal(id) {
             document.getElementById(id).classList.add('show');
         }
@@ -1653,7 +1744,6 @@
             }
         }
 
-        // Mobile Nav & Dropdown Controls
         function toggleMenu() {
             document.getElementById('nav-list').classList.toggle('active');
         }
@@ -1668,20 +1758,18 @@
             }
         }
 
-        // Scroll Reveal
         function revealSections() {
             const reveals = document.querySelectorAll('.reveal');
             reveals.forEach(section => {
                 const windowHeight = window.innerHeight;
                 const elementTop = section.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 80) {
+                if (elementTop < windowHeight - 60) {
                     section.classList.add('active');
                 }
             });
         }
         window.addEventListener('scroll', revealSections);
 
-        // Admission Enquiry WhatsApp
         function submitEnquiry(event) {
             event.preventDefault();
             const student = document.getElementById('studentName').value;
@@ -1700,7 +1788,6 @@
             window.open(`https://wa.me/${schoolWhatsAppNumber}?text=${whatsappText}`, '_blank');
         }
 
-        // Complaint Image Preview
         function previewComplaintImage(event) {
             const file = event.target.files[0];
             const preview = document.getElementById('compPreview');
@@ -1712,7 +1799,6 @@
             }
         }
 
-        // Complaint Box WhatsApp Submission
         function submitComplaint(event) {
             event.preventDefault();
             const name = document.getElementById('compName').value;
@@ -1732,7 +1818,6 @@
             window.open(`https://wa.me/${schoolWhatsAppNumber}?text=${whatsappText}`, '_blank');
         }
 
-        // Exam Result Request WhatsApp
         function checkResultWhatsApp(event) {
             event.preventDefault();
             const name = document.getElementById('resName').value;
